@@ -109,6 +109,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:850px){.capa .wrap{min-height:370px}.capa .nome{padding:54px 0}.capa h1{font-size:5.7vw}.grau{font-size:10px}.campo{right:-8%}}
 @media(max-width:680px){.capa .wrap{min-height:0}.capa .nome{padding:64px 0 58px}.capa h1{font-size:8.62vw;margin:22px 0 26px}.capa p{font-size:clamp(13px,3.7vw,16px)}.campo{width:86%;right:-44%;top:-29%;opacity:.55;mask-image:radial-gradient(ellipse,black 15%,transparent 69%)}.grau{font-size:clamp(8px,2.35vw,11px);gap:10px}.grau:before{width:21px}}
 @media(prefers-reduced-motion:reduce){.campo{animation:none}}
+@media(max-width:365px){header .brand b{display:block;font-size:8px;letter-spacing:-.25px}header .brand svg{width:34px}header .brand{gap:3px}header .perfis a,header button{width:40px}}
 </style><body id="sobre">
 <header><div class="wrap"><a class="brand" aria-label="Etiane Carvalho, início" href="#sobre"><svg id="ec-mark" width="52" height="38" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.45" stroke-linejoin="round" stroke-linecap="round">
 <path d="M22 9C14 2 2 7 2 19C2 31 14 36 22 29"/>
@@ -119,11 +120,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 (()=>{
  const logo=document.getElementById('ec-mark')
  const [left,right,signal,bar]=logo.children
+ const wordmark=logo.closest('a').querySelector('b')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let frame
- function draw(t){
+ function draw(time){
+   const t=time-900
    const part=(start,end)=>Math.max(0,Math.min(1,(t-start)/(end-start)))
    const ease=(a,b)=>{const p=part(a,b);return p*p*(3-2*p)}
+   const reveal=ease(4130,4590)
+   wordmark.style.opacity=reveal
+   wordmark.style.transform='translateX('+(-5*(1-reveal))+'px)'
+   right.style.visibility=t<0?'hidden':'visible'
+   if(t<0){
+     const angle=(1-ease(-680,0))*Math.PI/4
+     const x=26+14*Math.cos(angle),y=14*Math.sin(angle)
+     left.removeAttribute('transform')
+     left.setAttribute('d',`M${x} ${19-y} A14 14 0 0 0 12 19 A14 14 0 0 0 ${x} ${19+y}`)
+     signal.setAttribute('opacity',0)
+     bar.setAttribute('opacity',0)
+     return
+   }
    const split=ease(2080,3200),turn=ease(2280,3160)
    const shape=ease(2500,3220)
    function arc(path,x,scale){
@@ -142,9 +158,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  }
  function play(){
    cancelAnimationFrame(frame)
-   if(reduced.matches){draw(4200);return}
+   if(reduced.matches){draw(5500);return}
    const start=performance.now()
-   const tick=now=>{const t=now-start;draw(t);if(t<4100)frame=requestAnimationFrame(tick)}
+   const tick=now=>{const t=now-start;draw(t);if(t<5500)frame=requestAnimationFrame(tick)}
    tick(start)
  }
  logo.closest('a').addEventListener('click',play)
