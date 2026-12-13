@@ -1,8 +1,140 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Etiane Oliveira Ponciano de Carvalho | Engenharia de Computação · UFMT</title>
-<link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="editorial.css"><body id="sobre">
+<link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="editorial.css"><style>/*Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+.capa .wrap{display:flex;align-items:center;padding:0;min-height:clamp(430px,39vw,580px)}
+.capa .nome{position:relative;z-index:1;padding:70px 0}
+.grau{font:600 11px/1.5 Arial;letter-spacing:.17em;text-transform:uppercase;display:flex;align-items:center;gap:14px;color:#bcd6fc}
+.grau:before{content:'';width:32px;height:2px;background:#5ca6ff}
+.capa h1{font-family:Manrope,Arial,sans-serif;font-size:min(5.32vw,70px);word-spacing:.085em;letter-spacing:-.052em;line-height:1.13;margin:24px 0 30px}
+.capa h1 strong,.capa h1 span{display:block;white-space:nowrap}
+.capa h1 strong{font-weight:700;font-size:1.21em;letter-spacing:-.058em}
+.capa h1 span{font-weight:400;color:#c3dcff}
+.capa p{font:400 clamp(16px,1.32vw,19px)/1.58 Arial;letter-spacing:-.015em;color:#d2e0f6}
+.campo{position:absolute;right:-4%;width:42%;pointer-events:none;animation:gira 75s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(max-width:850px){.capa .wrap{min-height:370px}.capa .nome{padding:54px 0}.capa h1{font-size:5.7vw}.grau{font-size:10px}.campo{right:-8%}}
+@media(max-width:680px){.capa .wrap{min-height:0}.capa .nome{padding:64px 0 58px}.capa h1{font-size:8.62vw;margin:22px 0 26px}.capa p{font-size:clamp(13px,3.7vw,16px)}.campo{width:86%;right:-44%;top:-29%;opacity:.55;mask-image:radial-gradient(ellipse,black 15%,transparent 69%)}.grau{font-size:clamp(8px,2.35vw,11px);gap:10px}.grau:before{width:21px}}
+@media(prefers-reduced-motion:reduce){.campo{animation:none}}
+</style><body id="sobre">
 <header><div class="wrap"><a class="brand" aria-label="Etiane Carvalho, início" href="#sobre"><svg width="52" height="38" viewBox="0 0 52 38" aria-hidden="true"><path d="M24 5H4V33H24M4 19H20M49 9A14 14 0 1 0 49 29" fill="none" stroke="currentColor" stroke-width="3.8"/></svg><b>ETIANE<br>CARVALHO</b></a><div class="perfis"><a href="https://www.linkedin.com/in/etiane-ponciano-carvalho/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Etiane Carvalho" data-label="LinkedIn de Etiane Carvalho"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="4.5" r="2"/><path d="M3 9h3v12H3zM10 21V9h3v1.7A4.7 4.7 0 0 1 21 14v7h-3v-6a2.5 2.5 0 0 0-5 0v6z"/></svg></a><a href="https://busca-cv-lattes.cnpq.br/curriculo/8653658016323013" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes" data-label="Currículo Lattes"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-5 11 5-11 5zM5 11v5q7 6 14 0v-5M22 10v7"/></svg></a><a href="#ensino" aria-label="Disciplinas" data-label="Disciplinas"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg></a><a href="https://www.ufmt.br/" aria-label="Universidade Federal de Mato Grosso" data-label="Universidade Federal de Mato Grosso" target="_blank" rel="noopener"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg></a></div><button aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="#sobre">Sobre mim</a><a href="#formacao">Formação</a><a href="#pesquisa">Pesquisa</a><a href="#publicacoes">Publicações</a><a href="#ensino">Disciplinas</a></nav></div></header>
-<section id="portal" hidden></section><div id="perfil"><main><svg class="trilhas" viewBox="0 0 1440 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
-<defs><g id="vias"><path d="M-20 365H290L410 245H785L951 79H1460"/><path d="M-20 390H297L422 265H792L956 101H1460"/><path d="M-20 420H302L435 287H801L962 126H1460"/><path d="M-20 455H303L448 310H808L968 150H1460"/></g></defs><use href="#vias" opacity=".17"/><use class="pulsos" href="#vias"/></svg><div class="wrap"><div><div class="kicker">Doutora em Engenharia Elétrica</div><h1>Etiane Oliveira<br>Ponciano de Carvalho</h1></div><div class="affiliation"><p>Professora de Engenharia de Computação</p><p>Universidade Federal de Mato Grosso</p></div></div></main>
+<section id="portal" hidden></section><div id="perfil"><main class="capa">
+<div class="wrap">
+<div class="nome">
+<div class="grau">Doutora em Engenharia Elétrica</div>
+<h1><strong>Etiane Oliveira</strong> <span>Ponciano de Carvalho</span></h1>
+<p>Professora de Engenharia de Computação<br>Universidade Federal de Mato Grosso</p>
+</div>
+<svg class="campo" aria-hidden="true" viewBox="-250 -250 500 500" fill="none">
+<defs><linearGradient id="fibra" gradientUnits="userSpaceOnUse" x1="-130" y1="-140" x2="130" y2="125"><stop stop-color="#458aff"/><stop offset=".36" stop-color="#a5eaff"/><stop offset=".7" stop-color="#398aff"/><stop offset="1" stop-color="#2451e5"/></linearGradient></defs>
+<g id="bobina" stroke="url(#fibra)" stroke-width="1.15"></g></svg>
+</div>
+</main>
+<script>
+const bobina=document.getElementById('bobina')
+for(let i=0;i<112;i++){
+ const t=i*360/112,a=t*Math.PI/180
+ const fio=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+ fio.setAttribute('rx',100)
+ fio.setAttribute('ry',46)
+ fio.setAttribute('transform','rotate('+t+') translate('+(129+12*Math.cos(3*a))+',0) rotate('+(t*1.5+24)+')')
+ bobina.append(fio)
+}
+</script>
+
 <section><article id="bio"><h2>Sobre mim</h2><div><p>Atualmente, sou professora no curso de Engenharia de Computação da Universidade Federal de Mato Grosso (UFMT). Sou doutora e mestre em Engenharia Elétrica pela Escola de Engenharia de São Carlos da Universidade de São Paulo (EESC-USP) e graduada em Engenharia Elétrica pela UFMT.</p><p>Investigo como restabelecer o fornecimento de energia após falhas em redes de distribuição. Também tenho experiência em qualidade da energia elétrica e monitoramento de serviços.</p><div class="links11"><div><a class="curriculo" href="https://busca-cv-lattes.cnpq.br/curriculo/8653658016323013" target="_blank" rel="noopener noreferrer">Currículo Lattes <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></a><button type="button" class="copiar">Copiar link</button></div><div><a class="curriculo" href="https://www.linkedin.com/in/etiane-ponciano-carvalho/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button type="button" class="copiar">Copiar link</button></div>
 </div><p id="aviso11" role="status">Se o perfil não abrir no aplicativo, copie o link e cole no navegador. O LinkedIn pode pedir login.</p><input id="manual11" hidden readonly aria-label="Endereço para copiar"></div></article>
 <article id="formacao"><h2>Formação</h2><div>
