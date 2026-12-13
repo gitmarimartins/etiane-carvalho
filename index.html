@@ -110,7 +110,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:680px){.capa .wrap{min-height:0}.capa .nome{padding:64px 0 58px}.capa h1{font-size:8.62vw;margin:22px 0 26px}.capa p{font-size:clamp(13px,3.7vw,16px)}.campo{width:86%;right:-44%;top:-29%;opacity:.55;mask-image:radial-gradient(ellipse,black 15%,transparent 69%)}.grau{font-size:clamp(8px,2.35vw,11px);gap:10px}.grau:before{width:21px}}
 @media(prefers-reduced-motion:reduce){.campo{animation:none}}
 </style><body id="sobre">
-<header><div class="wrap"><a class="brand" aria-label="Etiane Carvalho, início" href="#sobre"><svg width="52" height="38" viewBox="0 0 52 38" aria-hidden="true"><path d="M24 5H4V33H24M4 19H20M49 9A14 14 0 1 0 49 29" fill="none" stroke="currentColor" stroke-width="3.8"/></svg><b>ETIANE<br>CARVALHO</b></a><div class="perfis"><a href="https://www.linkedin.com/in/etiane-ponciano-carvalho/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Etiane Carvalho" data-label="LinkedIn de Etiane Carvalho"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="4.5" r="2"/><path d="M3 9h3v12H3zM10 21V9h3v1.7A4.7 4.7 0 0 1 21 14v7h-3v-6a2.5 2.5 0 0 0-5 0v6z"/></svg></a><a href="https://busca-cv-lattes.cnpq.br/curriculo/8653658016323013" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes" data-label="Currículo Lattes"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-5 11 5-11 5zM5 11v5q7 6 14 0v-5M22 10v7"/></svg></a><a href="#ensino" aria-label="Disciplinas" data-label="Disciplinas"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg></a><a href="https://www.ufmt.br/" aria-label="Universidade Federal de Mato Grosso" data-label="Universidade Federal de Mato Grosso" target="_blank" rel="noopener"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg></a></div><button aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="#sobre">Sobre mim</a><a href="#formacao">Formação</a><a href="#pesquisa">Pesquisa</a><a href="#publicacoes">Publicações</a><a href="#ensino">Disciplinas</a></nav></div></header>
+<header><div class="wrap"><a class="brand" aria-label="Etiane Carvalho, início" href="#sobre"><svg id="ec-mark" width="52" height="38" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.45" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 9C14 2 2 7 2 19C2 31 14 36 22 29"/>
+<path d="M50 9C42 2 30 7 30 19C30 31 42 36 50 29"/>
+<path d="M12 19H20V13H26V25H32V19H40" stroke-width="2.6" pathLength="1" stroke-dasharray="1 1" opacity="0"/>
+<path d="M2 19H16"/>
+</svg><b>ETIANE<br>CARVALHO</b></a><script>
+(()=>{
+ const logo=document.getElementById('ec-mark')
+ const [left,right,signal,bar]=logo.children
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let frame
+ function draw(t){
+   const part=(start,end)=>Math.max(0,Math.min(1,(t-start)/(end-start)))
+   const ease=(a,b)=>{const p=part(a,b);return p*p*(3-2*p)}
+   const split=ease(2080,3200),turn=ease(2280,3160)
+   const shape=ease(2500,3220)
+   function arc(path,x,scale){
+     const tip=14+6*shape
+     const y=5+4*shape
+     const a=6.268+5.732*shape,b=11.268-4.268*shape
+     path.setAttribute('d',`M${tip*scale} ${y} C${a*scale} ${5-2*shape} 0 ${b} 0 19 C0 ${38-b} ${a*scale} ${33+2*shape} ${tip*scale} ${38-y}`)
+     path.setAttribute('transform',`translate(${x} 0)`)
+   }
+   arc(left,12-10*split,1)
+   arc(right,40+4*Math.sin(Math.PI*split)-10*split,-Math.cos(Math.PI*turn))
+   signal.setAttribute('stroke-dashoffset',1-part(360,1480))
+   signal.setAttribute('opacity',part(340,390)*(1-ease(1580,1820)))
+   bar.setAttribute('opacity',part(3640,3710))
+   bar.setAttribute('d','M2 19H'+(2+14*ease(3640,4070)))
+ }
+ function play(){
+   cancelAnimationFrame(frame)
+   if(reduced.matches){draw(4200);return}
+   const start=performance.now()
+   const tick=now=>{const t=now-start;draw(t);if(t<4100)frame=requestAnimationFrame(tick)}
+   tick(start)
+ }
+ logo.closest('a').addEventListener('click',play)
+ reduced.addEventListener('change',play)
+ play()
+})()
+</script><div class="perfis"><a href="https://www.linkedin.com/in/etiane-ponciano-carvalho/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Etiane Carvalho" data-label="LinkedIn de Etiane Carvalho"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="4.5" r="2"/><path d="M3 9h3v12H3zM10 21V9h3v1.7A4.7 4.7 0 0 1 21 14v7h-3v-6a2.5 2.5 0 0 0-5 0v6z"/></svg></a><a href="https://busca-cv-lattes.cnpq.br/curriculo/8653658016323013" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes" data-label="Currículo Lattes"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-5 11 5-11 5zM5 11v5q7 6 14 0v-5M22 10v7"/></svg></a><a href="#ensino" aria-label="Disciplinas" data-label="Disciplinas"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg></a><a href="https://www.ufmt.br/" aria-label="Universidade Federal de Mato Grosso" data-label="Universidade Federal de Mato Grosso" target="_blank" rel="noopener"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg></a></div><button aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="#sobre">Sobre mim</a><a href="#formacao">Formação</a><a href="#pesquisa">Pesquisa</a><a href="#publicacoes">Publicações</a><a href="#ensino">Disciplinas</a></nav></div></header>
 <section id="portal" hidden></section><div id="perfil"><main class="capa">
 <div class="wrap">
 <div class="nome">
