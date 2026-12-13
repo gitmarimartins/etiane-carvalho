@@ -191,10 +191,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .rede .wrap{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:34px;padding:60px 0;position:relative;isolation:isolate}
 .moldura{isolation:isolate;position:relative;width:clamp(175px,17vw,232px);flex:none}
 .rede .retrato{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #85baff}
-#bio{padding-top:clamp(12px,1.5vw,24px)}
-.rede:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:clamp(32px,4vw,62px);border-radius:clamp(32px,4vw,62px) clamp(32px,4vw,62px) 0 0;background:white}
-.rede .wrap{padding-bottom:clamp(90px,8vw,122px)}
-.fios{position:absolute;top:50%;left:50%;width:340%;height:auto;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+#bio{padding-top:clamp(32px,4vw,56px)}
+.rede{border-radius:0 0 clamp(36px,5vw,72px) clamp(36px,5vw,72px)}
+
+.moldura:before{content:"";position:absolute;inset:-7%;z-index:-1;border-radius:48% 52% 51% 49%/50% 48% 52% 50%;background:#123769;animation:mare 10s ease-in-out infinite}
+
+@keyframes mare{
+0%,100%{border-radius:48% 52% 51% 49%/50% 48% 52% 50%;transform:translate(-1%,0) scale(1.02,.99)}
+25%{border-radius:53% 47% 47% 53%/49% 54% 46% 51%;transform:translate(.5%,-1%) scale(.99,1.02)}
+50%{border-radius:47% 53% 52% 48%/54% 46% 54% 46%;transform:translate(1.4%,.5%) scale(1.02,1)}
+75%{border-radius:51% 49% 46% 54%/47% 52% 48% 53%;transform:translate(-.6%,1%) scale(1,1.02)}}
+@media(prefers-reduced-motion:reduce){.moldura:before{animation:none}}
+.insta-seta{display:inline-flex;align-items:center;gap:9px;color:#104fad;min-height:44px}
+.insta-seta svg{flex:none}
+@media(max-width:1060px){.insta-seta svg{width:20px;height:20px}}
+.fios{position:absolute;top:50%;left:50%;width:340%;height:auto;transform:translate(-50%,-50%);z-index:-2;pointer-events:none}
 .fios .sinal{stroke:#9cdfff;stroke-width:2;stroke-dasharray:8 132;animation:bit31 5s linear infinite}
 .fios .volta{animation-direction:reverse;animation-delay:-2.2s}
 @keyframes bit31{from{stroke-dashoffset:10}to{stroke-dashoffset:-130}}
@@ -207,7 +218,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .moldura{width:clamp(132px,39vw,190px)}
 .rede h1{font-size:min(9.4vw,49px);margin-bottom:15px;line-height:1.12}
 .rede p{font-size:clamp(14px,3.84vw,17px);line-height:1.5}
-.rede .wrap{padding-bottom:66px;gap:24px}.fios{width:292%}
+.rede .wrap{padding-bottom:44px;gap:29px}.fios{width:292%}
 }
 @media(max-width:365px){header .brand b{display:block;font-size:8px;letter-spacing:-.25px}header .brand svg{width:34px}header .brand{gap:3px}header .perfis a,header button{width:40px}}
 #intro-skip{display:none}
@@ -393,7 +404,7 @@ header .brand #ec-mark{display:block;width:100%;height:auto;flex:none}
 <div class="row"><span>2018 – 2020</span><strong>Mestrado em Engenharia Elétrica</strong>Escola de Engenharia de São Carlos · USP</div>
 <div class="row"><span>2018</span><strong>Graduação em Engenharia Elétrica</strong>Universidade Federal de Mato Grosso · UFMT</div>
 <div class="row"><span>2015</span><strong>Intercâmbio pelo programa Ciência sem Fronteiras</strong>University of Missouri · Columbia, Estados Unidos</div></div></article>
-<article id="pesquisa"><h2>Pesquisa</h2><div><p>A pesquisa aborda a recomposição de redes de distribuição após falhas, com foco na escolha dos trechos que podem voltar a operar dentro dos limites técnicos da rede.</p><p>No mestrado, investigou como a geração distribuída afeta as decisões de restabelecimento. No doutorado, incorporou ao modelo as restrições técnicas da rede e as condições do mercado de eletricidade.</p><a href="https://www.instagram.com/setaufmt/"><span>Conheça o grupo SETA da UFMT <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></span></a></div></article>
+<article id="pesquisa"><h2>Pesquisa</h2><div><p>A pesquisa aborda a recomposição de redes de distribuição após falhas, com foco na escolha dos trechos que podem voltar a operar dentro dos limites técnicos da rede.</p><p>No mestrado, investigou como a geração distribuída afeta as decisões de restabelecimento. No doutorado, incorporou ao modelo as restrições técnicas da rede e as condições do mercado de eletricidade.</p><a class="insta-seta" href="https://www.instagram.com/setaufmt/" aria-label="Conheça o grupo SETA da UFMT no Instagram"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.6" r="1.12" stroke="none" fill="currentColor"/></svg>Conheça o grupo SETA da UFMT</a></div></article>
 <article id="publicacoes"><h2>Produção científica</h2><div><input id="busca" type="search" aria-label="Filtrar produção científica" placeholder="Buscar por título, tipo ou ano"><p id="vazio" hidden>Nenhum trabalho encontrado.</p><div class="row"><span>2025 · Tese de doutorado</span><strong>Um novo modelo binível para restabelecimento de energia em sistemas de distribuição integrando restrições técnicas e o ambiente do mercado de eletricidade</strong> EESC-USP · São Carlos</div><div class="row"><span>2020 · Dissertação de mestrado</span><strong>Restabelecimento de energia em sistemas de distribuição considerando a existência de geração distribuída</strong><a href="https://teses.usp.br/teses/disponiveis/18/18154/tde-30112020-160346/pt-br.html"><span>Acessar dissertação na USP <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></span></a></div></div></article></section></div><footer><a href="https://www.ufmt.br/">Universidade Federal de Mato Grosso <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></a><a href="#sobre">Voltar ao topo ↑</a></footer>
 <script>const b=document.querySelector('header button[aria-label="Menu"]'),n=document.querySelector('nav');b.onclick=()=>b.setAttribute('aria-expanded',n.classList.toggle('open'));document.querySelector("header").addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});n.onclick=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}</script><script src="conteudo.js"></script><script src="portal.js"></script></body></html>
 
