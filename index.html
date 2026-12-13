@@ -140,6 +140,21 @@ header .brand #ec-mark{display:block;width:100%;height:auto;flex:none}
  let frame
  function draw(time){
    const t=time-900
+   if(time<0){
+     const p=Math.max(0,1+time/800)
+     const sweep=1.5*Math.PI*p*p*(3-2*p)
+     const a=Math.PI/4+sweep
+     const x=26+14*Math.cos(a),y=19-14*Math.sin(a)
+     left.removeAttribute('transform')
+     left.setAttribute('opacity',Math.min(1,p*12))
+     left.setAttribute('d',`M35.899495 9.100505 A14 14 0 ${sweep>Math.PI?1:0} 0 ${x} ${y}`)
+     right.style.visibility='hidden'
+     signal.setAttribute('opacity',0)
+     bar.setAttribute('opacity',0)
+     wordmark.setAttribute('opacity',0)
+     return
+   }
+   left.setAttribute('opacity',1)
    const part=(start,end)=>Math.max(0,Math.min(1,(t-start)/(end-start)))
    const ease=(a,b)=>{const p=part(a,b);return p*p*(3-2*p)}
    const reveal=ease(4130,4590)
@@ -175,7 +190,7 @@ header .brand #ec-mark{display:block;width:100%;height:auto;flex:none}
    cancelAnimationFrame(frame)
    if(reduced.matches){draw(5500);return}
    const start=performance.now()
-   const tick=now=>{const t=now-start;draw(t);if(t<5500)frame=requestAnimationFrame(tick)}
+   const tick=now=>{const t=now-start-800;draw(t);if(t<5500)frame=requestAnimationFrame(tick)}
    tick(start)
  }
  const brand=logo.closest('a'),root=document.documentElement,skip=document.getElementById('intro-skip')
@@ -213,7 +228,7 @@ header .brand #ec-mark{display:block;width:100%;height:auto;flex:none}
    function step(now){
      if(!opening)return
      if(start===undefined)start=now
-     const t=Math.max(0,now-start)
+     const t=Math.max(0,now-start)-800
      if(t>=7000){finish();return}
      if(t<5500||!step.done){draw(t);step.done=t>=5500}
      const name=smooth((t-4920)/580)
