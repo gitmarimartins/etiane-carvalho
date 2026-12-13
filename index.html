@@ -137,6 +137,7 @@ header .brand #ec-mark{display:block;width:100%;height:auto;flex:none}
  const [left,right,signal,bar]=logo.children
  const wordmark=logo.children[4]
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const wave=signal.getAttribute('d').split(' ')
  let frame
  function draw(time){
    const t=time-900
@@ -170,7 +171,7 @@ header .brand #ec-mark{display:block;width:100%;height:auto;flex:none}
      bar.setAttribute('opacity',0)
      return
    }
-   const split=ease(2080,3200),turn=ease(2280,3160)
+   const split=ease(1640,3140),turn=ease(2270,3180)
    const shape=ease(2500,3220)
    function arc(path,x,scale){
      const tip=14+6*shape
@@ -179,10 +180,24 @@ header .brand #ec-mark{display:block;width:100%;height:auto;flex:none}
      path.setAttribute('d',`M${tip*scale} ${y} C${a*scale} ${5-2*shape} 0 ${b} 0 19 C0 ${38-b} ${a*scale} ${33+2*shape} ${tip*scale} ${38-y}`)
      path.setAttribute('transform',`translate(${x} 0)`)
    }
-   arc(left,12-10*split,1)
-   arc(right,40+4*Math.sin(Math.PI*split)-10*split,-Math.cos(Math.PI*turn))
+   const xL=12-10*split,xR=40+4*Math.sin(Math.PI*split)-10*split
+   arc(left,xL,1)
+   arc(right,xR,-Math.cos(Math.PI*turn))
+   // Keep the two ends anchored to the arcs as the pulse pulls apart.
+   const amp=1-ease(1640,2500)
+   const inset=.58*amp*amp
+   const span=(xR-xL-2*inset)/26.84
+   if(t<2540){
+     signal.setAttribute('d',wave.map((v,i)=>{
+       if(i%2)return 19+(Number(v)-19)*amp
+       const cmd=/^[MCS]/.test(v)?v[0]:''
+       return cmd+(xL+inset+(Number(v.slice(cmd.length))-12.58)*span)
+     }).join(' '))
+   }
+   const tail=.5*(1-ease(1860,2530))
+   signal.setAttribute('stroke-dasharray',t<1860?'1 1':tail+' '+(1-2*tail)+' '+tail+' 2')
    signal.setAttribute('stroke-dashoffset',1-part(360,1480))
-   signal.setAttribute('opacity',part(340,390)*(1-ease(1580,1820)))
+   signal.setAttribute('opacity',t<2530?part(340,390):0)
    bar.setAttribute('opacity',part(3640,3710))
    bar.setAttribute('d','M2 19H'+(2+14*ease(3640,4070)))
  }
