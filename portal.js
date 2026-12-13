@@ -16,7 +16,7 @@ function render(){
  const titulo=cursos[i]||'Disciplinas'
  const total=k=>aulas[k].filter((_,m)=>progresso[k+'-'+m]).length
  document.title=titulo+' · Etiane Carvalho'
- area.innerHTML='<a href="#sobre">← Sobre mim</a>'+(i>=0?'　/　<a href="#ensino">Disciplinas</a>':'')+'<h1>'+titulo+'</h1><p>Semestre 2027/1 · Proposta de estudo de 16 semanas. Material complementar sujeito à revisão docente.</p>'
+ area.innerHTML='<a href="#sobre">Sobre</a>'+(i>=0?'　/　<a href="#ensino">Disciplinas</a>':'')+'<h1>'+titulo+'</h1><p>Semestre 2027/1 · Proposta de estudo de 16 semanas. Material complementar sujeito à revisão docente.</p>'
  if(i<0){
  area.innerHTML+='<div class="grade">'+cursos.map((nome,k)=>'<a class="curso" href="#ensino/'+slugs[k]+'"><small>0'+(k+1)+'</small><h3>'+nome+'</h3><p>'+aulas[k].map(a=>a[0]).slice(0,3).join(' · ')+'</p><progress max="8" value="'+total(k)+'"></progress><span>'+total(k)+' de 8 módulos concluídos</span><b>Acessar disciplina →</b></a>').join('')+'</div><p>O progresso fica salvo neste navegador.</p>'
  }else{
@@ -46,19 +46,3 @@ el('busca').oninput=e=>{
  el('vazio').hidden=rows.some(r=>!r.hidden)
 }
 
-document.querySelectorAll('.copiar').forEach(btn=>{
- const a=btn.previousElementSibling
- const name=a.href.includes('linkedin')?'LinkedIn':'Lattes'
- btn.setAttribute('aria-label','Copiar link do '+name)
- btn.onclick=async()=>{
- const field=el('manual11'),status=el('aviso11')
- field.hidden=true
- try{
- await navigator.clipboard.writeText(a.href)
- status.textContent='Link do '+name+' copiado. Cole na barra de endereço do navegador.'
- }catch{
- field.value=a.href;field.hidden=false;field.focus();field.select()
- status.textContent='Selecione e copie o endereço do '+name+' abaixo.'
- }
- }
-})
