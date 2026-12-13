@@ -110,13 +110,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:680px){.capa .wrap{min-height:0}.capa .nome{padding:64px 0 58px}.capa h1{font-size:8.62vw;margin:22px 0 26px}.capa p{font-size:clamp(13px,3.7vw,16px)}.campo{width:86%;right:-44%;top:-29%;opacity:.55;mask-image:radial-gradient(ellipse,black 15%,transparent 69%)}.grau{font-size:clamp(8px,2.35vw,11px);gap:10px}.grau:before{width:21px}}
 @media(prefers-reduced-motion:reduce){.campo{animation:none}}
 @media(max-width:365px){header .brand b{display:block;font-size:8px;letter-spacing:-.25px}header .brand svg{width:34px}header .brand{gap:3px}header .perfis a,header button{width:40px}}
+#intro-skip{display:none}
+html.intro,html.intro body{overflow:hidden}
+.intro header::after{content:"";position:fixed;inset:0;background:#071e46;z-index:8;opacity:var(--veil,1);touch-action:none}
+.intro .brand{position:relative;z-index:9;transform-origin:0 0;pointer-events:none}
+.intro #intro-skip{display:block;position:fixed;z-index:10;right:max(18px,4vw);bottom:calc(18px + env(safe-area-inset-bottom));width:auto;height:44px;background:none;border:0;padding:0 12px;font:14px Arial;color:#d6e4ff;opacity:var(--veil,1);cursor:pointer}
+.intro #intro-skip:focus-visible{outline:2px solid white}
+.intro body>:not(header),.intro header .wrap>:not(.brand):not(#intro-skip){visibility:hidden}
+.intro.showing body>:not(header),.intro.showing header .wrap>:not(.brand):not(#intro-skip){visibility:visible}
 </style><body id="sobre">
 <header><div class="wrap"><a class="brand" aria-label="Etiane Carvalho, início" href="#sobre"><svg id="ec-mark" width="52" height="38" viewBox="0 0 52 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.45" stroke-linejoin="round" stroke-linecap="round">
 <path d="M22 9C14 2 2 7 2 19C2 31 14 36 22 29"/>
 <path d="M50 9C42 2 30 7 30 19C30 31 42 36 50 29"/>
 <path d="M12 19H20V13H26V25H32V19H40" stroke-width="2.6" pathLength="1" stroke-dasharray="1 1" opacity="0"/>
 <path d="M2 19H16"/>
-</svg><b>ETIANE<br>CARVALHO</b></a><script>
+</svg><b>ETIANE<br>CARVALHO</b></a><button id="intro-skip" type="button" hidden>Pular animação　→</button><script>
 (()=>{
  const logo=document.getElementById('ec-mark')
  const [left,right,signal,bar]=logo.children
@@ -163,9 +171,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    const tick=now=>{const t=now-start;draw(t);if(t<5500)frame=requestAnimationFrame(tick)}
    tick(start)
  }
- logo.closest('a').addEventListener('click',play)
- reduced.addEventListener('change',play)
- play()
+ const brand=logo.closest('a'),root=document.documentElement,skip=document.getElementById('intro-skip')
+ let opening=false,box,icon
+ function measure(){
+   brand.style.removeProperty('transform')
+   box=brand.getBoundingClientRect()
+   icon=logo.getBoundingClientRect()
+ }
+ function finish(){
+   if(!opening)return
+   opening=false
+   cancelAnimationFrame(frame)
+   draw(5500)
+   root.classList.remove('intro','showing')
+   root.style.removeProperty('--veil')
+   brand.style.removeProperty('transform')
+   skip.hidden=true
+   window.removeEventListener('resize',measure)
+   document.removeEventListener('keydown',onKey)
+ }
+ function onKey(e){
+   if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();finish()}
+   if(e.key==='Tab'){e.preventDefault();skip.focus({preventScroll:true})}
+ }
+ function intro(){
+   opening=true
+   root.classList.add('intro')
+   skip.hidden=false
+   measure()
+   window.addEventListener('resize',measure)
+   document.addEventListener('keydown',onKey)
+   const start=performance.now()
+   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+   function step(now){
+     if(!opening)return
+     const t=now-start
+     if(t>=7000){finish();return}
+     draw(t)
+     const name=smooth((t-4920)/580)
+     const fly=smooth((t-5820)/980)
+     const fade=smooth((t-6510)/490)
+     const w=root.clientWidth,h=window.innerHeight
+     const full=Math.min(5.2,w*.77/box.width,h*.33/box.height)
+     const large=Math.min(5.8,w*.44/icon.width,h*.36/icon.height)
+     const zoom=large+(full-large)*name
+     const center=(icon.left-box.left+icon.width/2)*(1-name)+box.width/2*name
+     const dx=(w/2-center*zoom-box.left)*(1-fly)
+     const dy=(h/2-box.height*zoom/2-box.top)*(1-fly)
+     brand.style.transform='translate('+dx+'px,'+dy+'px) scale('+(zoom+(1-zoom)*fly)+')'
+     if(fade>0){root.classList.add('showing');root.style.setProperty('--veil',1-fade)}
+     frame=requestAnimationFrame(step)
+   }
+   step(start)
+ }
+ brand.addEventListener('click',()=>{if(opening)finish();else play()})
+ skip.addEventListener('click',finish)
+ window.addEventListener('hashchange',()=>{if(location.hash!=='#sobre')finish()})
+ window.addEventListener('pagehide',finish)
+ reduced.addEventListener('change',()=>{if(opening)finish();else play()})
+ if(!reduced.matches&&(!location.hash||location.hash==='#sobre'||location.hash==='#inicio'))intro()
+ else draw(5500)
 })()
 </script><div class="perfis"><a href="https://www.linkedin.com/in/etiane-ponciano-carvalho/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Etiane Carvalho" data-label="LinkedIn de Etiane Carvalho"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="4.5" r="2"/><path d="M3 9h3v12H3zM10 21V9h3v1.7A4.7 4.7 0 0 1 21 14v7h-3v-6a2.5 2.5 0 0 0-5 0v6z"/></svg></a><a href="https://busca-cv-lattes.cnpq.br/curriculo/8653658016323013" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes" data-label="Currículo Lattes"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9l11-5 11 5-11 5zM5 11v5q7 6 14 0v-5M22 10v7"/></svg></a><a href="#ensino" aria-label="Disciplinas" data-label="Disciplinas"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg></a><a href="https://www.ufmt.br/" aria-label="Universidade Federal de Mato Grosso" data-label="Universidade Federal de Mato Grosso" target="_blank" rel="noopener"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg></a></div><button aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="#sobre">Sobre mim</a><a href="#formacao">Formação</a><a href="#pesquisa">Pesquisa</a><a href="#publicacoes">Publicações</a><a href="#ensino">Disciplinas</a></nav></div></header>
 <section id="portal" hidden></section><div id="perfil"><main class="capa">
@@ -201,4 +266,4 @@ for(let i=0;i<112;i++){
 <div class="row"><span>2015</span><strong>Intercâmbio pelo programa Ciência sem Fronteiras</strong>University of Missouri · Columbia, Estados Unidos</div></div></article>
 <article id="pesquisa"><h2>Pesquisa</h2><div><p>A pesquisa aborda a recomposição de redes de distribuição após falhas, com foco na escolha dos trechos que podem voltar a operar dentro dos limites técnicos da rede.</p><p>No mestrado, investigou como a geração distribuída afeta as decisões de restabelecimento. No doutorado, incorporou ao modelo as restrições técnicas da rede e as condições do mercado de eletricidade.</p><a href="https://www.instagram.com/setaufmt/"><span>Conheça o grupo SETA da UFMT <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></span></a></div></article>
 <article id="publicacoes"><h2>Produção científica</h2><div><input id="busca" type="search" aria-label="Filtrar produção científica" placeholder="Buscar por título, tipo ou ano"><p id="vazio" hidden>Nenhum trabalho encontrado.</p><div class="row"><span>2025 · Tese de doutorado</span><strong>Um novo modelo binível para restabelecimento de energia em sistemas de distribuição integrando restrições técnicas e o ambiente do mercado de eletricidade</strong> EESC-USP · São Carlos</div><div class="row"><span>2020 · Dissertação de mestrado</span><strong>Restabelecimento de energia em sistemas de distribuição considerando a existência de geração distribuída</strong><a href="https://teses.usp.br/teses/disponiveis/18/18154/tde-30112020-160346/pt-br.html"><span>Acessar dissertação na USP <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></span></a></div></div></article></section></div><footer><a href="https://www.ufmt.br/">Universidade Federal de Mato Grosso <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></a><a href="#sobre">Voltar ao topo ↑</a></footer>
-<script>const b=document.querySelector('button'),n=document.querySelector('nav');b.onclick=()=>b.setAttribute('aria-expanded',n.classList.toggle('open'));document.querySelector("header").addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});n.onclick=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}</script><script src="conteudo.js"></script><script src="portal.js"></script></body></html>
+<script>const b=document.querySelector('header button[aria-label="Menu"]'),n=document.querySelector('nav');b.onclick=()=>b.setAttribute('aria-expanded',n.classList.toggle('open'));document.querySelector("header").addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});n.onclick=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}</script><script src="conteudo.js"></script><script src="portal.js"></script></body></html>
