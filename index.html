@@ -420,7 +420,7 @@ header button[aria-expanded=true] path:nth-child(3){transform:rotate(-45deg) tra
 <div class="row"><span>2018 – 2020</span><strong>Mestrado em Engenharia Elétrica</strong>Escola de Engenharia de São Carlos · USP</div>
 <div class="row"><span>2018</span><strong>Graduação em Engenharia Elétrica</strong>Universidade Federal de Mato Grosso · UFMT</div>
 <div class="row"><span>2015</span><strong>Intercâmbio pelo programa Ciência sem Fronteiras</strong>University of Missouri · Columbia, Estados Unidos</div></div></article>
-<article id="pesquisa"><h2>Pesquisa</h2><div><p>A pesquisa aborda a recomposição de redes de distribuição após falhas, com foco na escolha dos trechos que podem voltar a operar dentro dos limites técnicos da rede.</p><p>No mestrado, investigou como a geração distribuída afeta as decisões de restabelecimento. No doutorado, incorporou ao modelo as restrições técnicas da rede e as condições do mercado de eletricidade.</p><p>Atualmente, Etiane Carvalho integra a coordenação do grupo Sistemas Embarcados, Tecnologia e Aplicações (SETA) da UFMT. O grupo reúne estudantes, docentes e técnicos em projetos de pesquisa e extensão nas áreas de robótica, automação, controle e Internet das Coisas. Entre os projetos está o OmniFork, uma empilhadeira com rodas omnidirecionais que permitem o deslocamento lateral.</p><a class="insta-seta" href="https://www.instagram.com/setaufmt/" aria-label="Conheça o grupo SETA da UFMT no Instagram"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.6" r="1.12" stroke="none" fill="currentColor"/></svg>Conheça o grupo SETA da UFMT</a></div></article>
+<article id="pesquisa"><h2>Pesquisa</h2><div><p>A pesquisa aborda a recomposição de redes de distribuição após falhas, com foco na escolha dos trechos que podem voltar a operar dentro dos limites técnicos da rede.</p><p>No mestrado, investigou como a geração distribuída afeta as decisões de restabelecimento. No doutorado, incorporou ao modelo as restrições técnicas da rede e as condições do mercado de eletricidade.</p><p>Atualmente, Etiane Carvalho integra a coordenação do grupo Sistemas Embarcados, Tecnologia e Aplicações (SETA) da UFMT. O grupo reúne estudantes, docentes e técnicos em projetos de pesquisa e extensão nas áreas de robótica, automação, controle e Internet das Coisas.</p><a class="insta-seta" href="https://www.instagram.com/setaufmt/" aria-label="Conheça o grupo SETA da UFMT no Instagram"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.6" r="1.12" stroke="none" fill="currentColor"/></svg>Conheça o grupo SETA da UFMT</a></div></article>
 <article id="publicacoes"><h2>Produção científica</h2><div><input id="busca" type="search" aria-label="Filtrar produção científica" placeholder="Buscar por título, tipo ou ano"><p id="vazio" hidden>Nenhum trabalho encontrado.</p><div class="row"><span>2025 · Tese de doutorado</span><strong>Um novo modelo binível para restabelecimento de energia em sistemas de distribuição integrando restrições técnicas e o ambiente do mercado de eletricidade</strong> EESC-USP · São Carlos</div><div class="row"><span>2020 · Dissertação de mestrado</span><strong>Restabelecimento de energia em sistemas de distribuição considerando a existência de geração distribuída</strong><a href="https://teses.usp.br/teses/disponiveis/18/18154/tde-30112020-160346/pt-br.html"><span>Acessar dissertação na USP <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></span></a></div></div></article></section></div><footer><a href="https://www.ufmt.br/">Universidade Federal de Mato Grosso <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M3 2H10V9" stroke="currentColor" fill="none"/></svg></a><a href="#sobre">Voltar ao topo ↑</a></footer>
 <script>
 (()=>{
@@ -440,7 +440,30 @@ header button[aria-expanded=true] path:nth-child(3){transform:rotate(-45deg) tra
  mobile.addEventListener('change',()=>toggle(false))
  window.addEventListener('resize',()=>{if(n.classList.contains('open'))size()})
 })()
-</script><script src="conteudo.js"></script><script src="portal.js"></script></body></html>
+</script><script>const el=id=>document.getElementById(id)
+function render(){
+ const [rota,slug,num]=location.hash.slice(1).split('/')
+ const dentro=rota==='ensino'
+ el('perfil').hidden=dentro
+ const area=el('portal')
+ area.hidden=!dentro
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(rota||'sobre')))
+ if(!dentro){document.title='Etiane Oliveira Ponciano de Carvalho';if(rota)el(rota)?.scrollIntoView();return}
+ document.title='Disciplinas · Etiane Carvalho'
+ area.innerHTML='<div style="max-width:600px;margin:6vh auto;padding:32px;border-radius:22px;background:#f2f6fd;color:#081f46"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1254b8" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><h1 style="font-size:clamp(32px,6vw,46px)">Disciplinas</h1><p>O acesso da turma ainda está fechado. Quando o semestre começar, a professora vai compartilhar as instruções e o código de acesso.</p><a href="#sobre">Voltar ao perfil</a></div>'
+ window.scrollTo({top:0,behavior:'instant'})
+}
+window.addEventListener('hashchange',render)
+if(!location.hash || location.hash==='#inicio')history.replaceState(null,'','#sobre')
+render()
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+el('busca').oninput=e=>{
+ const rows=[...document.querySelectorAll('#publicacoes .row')]
+ rows.forEach(r=>r.hidden=!norm(r.textContent).includes(norm(e.target.value)))
+ el('vazio').hidden=rows.some(r=>!r.hidden)
+}
+
+</script></body></html>
 
 
 
